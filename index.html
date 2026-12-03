@@ -99,17 +99,21 @@
   <div class="wrap">
     <img class="banner" src="hero.jpg" alt="A red shield emblem ringed by sealed ledger blocks chained together">
     <div style="height:32px"></div>
-    <div class="eyebrow">Tamper-Evident Audit System — Underwriter &amp; Risk Review</div>
-    <h1>Know What Happened — and Prove Nothing Was Lost or Altered Across Restarts.</h1>
-    <p class="lede">When an AI or automated system misfires, underwriting and claims reviews break down on missing timelines, silent restarts, or logs that can't be verified independently. IL² keeps signing modules and token state staged across container or host replacements, runs preflight identity checks before launch, gates unsafe starts fail-closed, and resumes sequence state with zero dropped events in staging (dropped = 0).</p>
+    <div class="eyebrow">Cryptographically Verifiable Audit Continuity for Cyber &amp; AI Risk</div>
+    <h1>Know What Happened. Detect Gaps, Alterations, and Identity Breaks.</h1>
+    <p class="lede">When an AI or automated system fails, underwriting and claims reviews depend on records that survive restarts, preserve signing identity, and can be checked independently. IL² helps organisations produce tamper-evident evidence of sequence continuity, policy decisions, checkpoint state, and recovery behavior within a declared system boundary and test window.</p>
+    <p>IL² performs preflight identity and custody checks before opening governed paths, fails closed when required signing or evidence conditions cannot be established, and resumes from persisted sequence and checkpoint state after recovery. The resulting evidence can support incident response, underwriting review, claims investigation, audit, and litigation readiness.</p>
     <p><a href="mailto:mysterysmaster16@gmail.com?subject=Scoped%20Pilot%20Walkthrough%20%E2%80%94%20IL%C2%B2" style="background:#b91c1c;color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Request a Scoped Pilot Walkthrough</a>
-    &nbsp;&nbsp;<a href="https://mysterysmaster16.github.io/il2-proof-packet/" style="color:#e2e8f0">Review Sample Audit &amp; Continuity Output ↓</a></p>
-    <p class="note" style="margin-top:18px">Built to produce verifiable sequence, signing-key, and chain-integrity evidence across restarts — without claiming policy binding, rate guarantees, or legal outcomes.</p>
+    &nbsp;&nbsp;<a href="https://mysterysmaster16.github.io/il2-proof-packet/" style="color:#e2e8f0">Review a Sample Audit &amp; Continuity Package ↓</a></p>
+    <p class="note" style="margin-top:18px">Built to produce independently verifiable evidence of sequence, signing-key continuity, checkpoint state, and chain integrity across tested restarts and recovery scenarios. IL² does not guarantee complete capture in every environment, determine legal liability, or promise a particular underwriting, claims, or courtroom outcome.</p>
   </div>
 </header>
 
 <section style="padding-top:0;padding-bottom:0">
   <div class="wrap">
+    <div class="quote">
+      <p>IL² helps organisations preserve and independently verify evidence of what an AI or automated system recorded, how it handled policy decisions, and how it recovered across tested interruptions. It makes sequence gaps, identity changes, and record-integrity failures more difficult to hide within the declared boundary.</p>
+    </div>
     <div class="quote">
       <p><strong>“Once verifiable runtime control proof and tamper-evident audit trails exist, relying solely on unverified policy claims leaves buyers, insurers, and legal counsel exposed — which is why teams now require independent proof of enforcement and log integrity before signing, underwriting, or defending in court.”</strong></p>
     </div>
@@ -119,18 +123,22 @@
 <section id="architecture" style="padding-top:24px">
   <div class="wrap">
     <div class="eyebrow">Evidence &amp; architecture</div>
-    <h2>Built for Verifiable Sequence and Signing Continuity — Not Guesswork.</h2>
-    <p>Underwriters and risk teams need to know whether an AI or automated workload kept its identity across restarts, avoided dropped records, and produced audit proof that can be checked independently. IL² pairs runtime controls with verifiable chain state, so timelines stay clear when incidents or container replacements happen.</p>
+    <h2>Built for Verifiable Continuity and Evidence You Can Check Independently</h2>
+    <p>Underwriters, claims teams, and risk reviewers need more than a system log. They need to know whether the monitored system preserved its identity across restarts, whether sequence gaps or evidence failures were surfaced, and whether the resulting record can be independently checked.</p>
+    <p>IL² combines runtime preflight controls, persistent signing state, append-only chain records, checkpoint continuity, and offline replay so a reviewer can examine what the monitored system recorded, how it recovered, and where the evidence boundary begins and ends.</p>
     <div class="grid">
-      <div class="card"><h3>Persistent module &amp; token staging</h3><p>The cryptographic signing library and token state live on persistent storage outside volatile container paths, so platform replacements don't need manual package reinstalls.</p></div>
-      <div class="card"><h3>Fail-closed preflight identity checks</h3><p>Before opening signing or traffic paths, the sidecar verifies module availability and integrity and the expected slot and token identity — holding or blocking startup rather than failing open or silently swapping keys.</p></div>
-      <div class="card"><h3>Zero-drop sequence &amp; checkpoint recovery</h3><p>Persisted checkpoint and monotonic sequence state reload after recovery, so appends continue with zero dropped events — and any sequence gap is flagged or halts the append. In staging, the witness stream held at dropped=0 across repeated container replacements: a measured outcome in a test window, not a promise about any live deployment.</p></div>
-      <div class="card"><h3>Inline cryptographic proof &amp; independent verification</h3><p>Every entry is bound to its sequence number and the prior chain hash, so a reviewer can verify the record standalone or offline — while the underlying operational records stay in their own storage.</p></div>
+      <div class="card"><h3>Persistent signing module and token custody</h3><p>The cryptographic signing module and token state live on persistent, controlled storage rather than volatile container paths. This supports recovery after host or container replacement without silently generating a new identity.</p></div>
+      <div class="card"><h3>Fail-closed preflight identity checks</h3><p>Before opening the signing or governed traffic path, the sidecar checks module availability, integrity, slot identity, token identity, and expected signing configuration. If required identity or custody conditions cannot be established, startup is held or blocked rather than silently proceeding with an unexpected key.</p></div>
+      <div class="card"><h3>Sequence and checkpoint recovery with observable gap detection</h3><p>Persisted checkpoint and monotonic sequence state reload after recovery. The system is designed to surface discontinuities, missing state, restart events, and evidence gaps rather than silently treating an interrupted sequence as continuous. In the declared test window, the recovery run recorded zero observed dropped events. That result is evidence from that test window, not a universal guarantee that no event can ever be lost.</p></div>
+      <div class="card"><h3>Inline cryptographic evidence and independent verification</h3><p>Records are bound to sequence numbers, policy state, signing identity, and prior chain state, so the evidence package can be replayed independently. The durable ledger can retain hashes and evidence metadata while raw operational records remain in their approved systems of record.</p></div>
     </div>
-    <h3 style="margin-top:32px">What our current staging proof shows — and where limits stand</h3>
+    <h3 style="margin-top:32px">What the Current Test Evidence Shows — and What It Does Not</h3>
+    <div class="quote">
+      <p><strong>Verified continuity result:</strong> In the declared staging cutover and recovery test, the sidecar resumed with the same signing public-key fingerprint and verified library identity across the tested restart. The run recorded no observed dropped events during that test window, and post-recovery liveness and checkpoint checks passed.</p>
+    </div>
     <div class="grid">
-      <div class="card"><h3>Verified cutover snapshot</h3><p>In the live Option 2 cutover (sidecar pid 7112, leaf 112, checkpoint 43, dropped = 0), the sidecar resumed with the same signing public key — its SHA-256 fingerprint unchanged — across the restart, mapping the workspace library with zero /usr/lib/softhsm mappings in the running process, and passed its post-cutover liveness checks.</p></div>
-      <div class="card"><h3>Candid known boundaries</h3><p>Pre-existing mixed-backend export limits on older Rekor-phase witness and checkpoint receipts remain documented rather than masked. Open engineering items — an explicit startup public-key continuity check inside the sidecar, and clean error exits instead of signal termination on malformed libraries — are tracked openly ahead of the next real platform replacement, which is the live acceptance test for this cutover.</p></div>
+      <div class="card"><h3>Known boundaries</h3><p>The current evidence is scoped to the stated environment, configuration, test procedure, and observation window. It does not establish universal zero-loss behavior across every host, container platform, outage mode, or deployment configuration. It also does not prove that activity outside the monitored boundary was captured. Known witness, export, and recovery limitations remain documented rather than omitted. Open engineering items are tracked separately and are not represented as completed controls until they are tested and evidenced.</p></div>
+      <div class="card"><h3>Scope and legal boundary</h3><p>IL² produces technical evidence that can support underwriting, incident response, governance, claims investigation, audit, and litigation-readiness workflows. It does not determine legal liability, guarantee evidence admissibility, replace an organisation's records-retention obligations, or promise a particular court, underwriting, or claims outcome.</p></div>
     </div>
     <p style="margin-top:18px"><strong style="color:#fff">Scope &amp; version discipline:</strong> audit evidence supports incident and governance review without promising policy binding, rate changes, or courtroom outcomes. Packet citations on this page are for Proof Packet v1.1.9, the current release. Internal test PINs and sensitive environment details stay off public pages.</p>
   </div>
@@ -139,7 +147,7 @@
 <section id="underwriters" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">For underwriters — risk pricing &amp; exposure evaluation</div>
-    <h2>Verify what happened. Verify nothing is missing. Verify it yourself.</h2>
+    <h2>Verify what happened. Detect what's missing. Verify it yourself.</h2>
     <p>Underwriters price risk on what a client can prove — and when an AI or automated system acts unexpectedly, missing logs or unverified restarts make incident timelines hard to reconstruct. An application form tells you what a company says its controls do. IL² tells you what the controls actually did — decision by decision, with the sequence intact and the gaps visible. Three questions matter at underwriting and at claim time, and each one is answerable from the evidence itself:</p>
     <div class="grid3">
       <div class="card"><h3>What actually happened?</h3><p>Every governed decision is recorded at the boundary as it happens — which policy applied, what was allowed or denied, and what the system did. The record is the behaviour, not a summary of it.</p></div>
@@ -147,8 +155,11 @@
       <div class="card"><h3>Was anything altered or lost?</h3><p>A tamper-evident Merkle chain over the record: the verifier rejects bundles when alteration, deletion, reordering, or integrity mismatch is detected. IL² is designed to make missing, skipped, or discontinuous evidence detectable within the declared enforcement boundary and test window.</p></div>
     </div>
     <div class="grid" style="margin-top:18px">
-      <div class="card"><h3>Continuity across restarts, outages, and vendor shifts</h3><p>Control proof is only useful if it survives the things that go wrong. The ledger resumes with its sequence and checkpoints intact, and signing identity is verified by preflight identity gating before the sidecar resumes appending — so a record that spans an outage is still one continuous record, not two unrelated ones. In staging, across repeated container replacements, the witness stream held at dropped=0 — a measured outcome in a test window, not a promise about any live deployment.</p></div>
+      <div class="card"><h3>Continuity across restarts, outages, and vendor shifts</h3><p>Control proof is only useful if it survives the things that go wrong. The ledger resumes with its sequence and checkpoints intact, and signing identity is verified by preflight identity gating before the sidecar resumes appending — so a record that spans an outage is still one continuous record, not two unrelated ones. In the declared test window, the recovery run recorded zero observed dropped events. That result is evidence from that test window, not a universal guarantee that no event can ever be lost.</p></div>
       <div class="card"><h3>Independent, offline verification</h3><p>Anyone can check a bundle with the free offline browser verifier — zero network requests, no account, no vendor involvement. A self-check shows the bundle wasn't altered. A signed IL² certificate is the next step: IL² examines the evidence package against the declared scope and signs the result. The independent review is the paid service; the check itself is free.</p></div>
+    </div>
+    <div class="quote" style="margin-top:18px">
+      <p>For cyber and AI risk review, IL² turns system-continuity claims into testable evidence: what identity was active, what sequence was recorded, what happened during recovery, which gaps were detected, and whether the resulting package can be independently replayed.</p>
     </div>
   </div>
 </section>
@@ -196,7 +207,7 @@
     <div class="grid3">
       <div class="card"><h3>Unbroken key &amp; slot continuity</h3><p>The signing library and token live in persistent storage outside the ephemeral container filesystem, so container replacements need no manual reinstalls — and preflight checks verify the library and the slot identity before the sidecar resumes appending. This is the current design with staging evidence behind it; the live acceptance test is the next real platform replacement.</p></div>
       <div class="card"><h3>Fail-closed preflight checks</h3><p>The sidecar refuses to start on a missing module or a slot mismatch instead of failing open — so a broken or swapped identity can never silently append to the record.</p></div>
-      <div class="card"><h3>Zero-drop sequence proof</h3><p>Monotonic sequence state plus independent verification after incidents: in staging, the witness stream held at dropped=0 across repeated container replacements. A measured staging outcome in a test window, not a promise about any live deployment.</p></div>
+      <div class="card"><h3>Sequence and checkpoint recovery with observable gap detection</h3><p>Monotonic sequence state plus independent verification after incidents. The system resumes from persisted sequence state and records any observed discontinuity; the declared test window recorded zero observed drops.</p></div>
     </div>
   </div>
 </section>
@@ -240,7 +251,7 @@
     <p>IL² sits inline at the application-to-model boundary as a policy-enforcing proxy: it checks each response against the declared rules before it reaches the user, adding minimal deterministic gate latency (milliseconds), while the heavy cryptographic work runs asynchronously off the hot path. Deployment does not require re-architecting the AI system — the gate is at the boundary, and the evidence is produced as the system runs.</p>
     <div class="grid3">
       <div class="card"><h3>Fail-closed gating</h3><p>If the sidecar cannot commit the required policy decision, governed output is not released. Preflight identity gating verifies the signing identity before appending resumes.</p></div>
-      <div class="card"><h3>Unbroken signing identity</h3><p>The same signing key continues across container and host replacements, so the chain of custody in the record is unbroken by infrastructure churn.</p></div>
+      <div class="card"><h3>Signing identity across replacements</h3><p>The signing module and token state live on persistent storage, so container and host replacements do not silently generate a new identity. Preflight identity checks verify continuity before appending resumes, and any identity change is surfaced rather than hidden.</p></div>
       <div class="card"><h3>Clean proof artifacts</h3><p>Evidence packages, offline replay, and a signed IL² certificate for a defined scope and test window — the same artifacts your underwriter, your auditor, and your counsel can each inspect.</p></div>
     </div>
   </div>
