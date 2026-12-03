@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IL² — Insurance Underwriting Evidence | Verifiable AI Control Proof for Underwriters</title>
+<meta name="description" content="IL² gives cyber and AI insurance underwriters independently verifiable proof of what an AI system actually did, when it happened, and whether the record was altered or lost — across restarts, outages, and vendor shifts.">
+<meta name="keywords" content="AI insurance underwriting, cyber insurance, tech E&amp;O, AI risk evidence, tamper-evident audit, underwriting evidence, AI control proof, insurance risk assessment, verifiable AI evidence">
+<meta name="author" content="David Daniels, Infinite Loop Living Intelligence (IL²)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IL² — Verifiable AI Control Proof for Insurance Underwriting">
+<meta property="og:description" content="Independently verifiable proof of what an AI system actually did, when it happened, and whether the record was altered or lost — for underwriters, brokers, and risk teams.">
+<meta property="og:url" content="https://mysterysmaster16.github.io/il2-insurance-readiness/">
+<meta property="og:image" content="https://mysterysmaster16.github.io/il2-insurance-readiness/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IL² — Insurance Underwriting Evidence">
+<meta name="twitter:description" content="Verifiable proof of AI control enforcement and log integrity, for underwriters and risk teams.">
+<meta name="twitter:image" content="https://mysterysmaster16.github.io/il2-insurance-readiness/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Infinite Loop Living Intelligence (IL²)",
+  "url": "https://mysterysmaster16.github.io/",
+  "founder": { "@type": "Person", "name": "David Daniels", "jobTitle": "Founder & AI Infrastructure & Compliance Engineer" },
+  "description": "AI governance, control, and evidence platform that produces independently verifiable proof of how declared controls operated."
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #e8e8e8; background: #0a0e14; line-height: 1.6; }
+  a { color: #fbbf24; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,14,20,.92); border-bottom: 1px solid #1f2937; }
+  nav .inner { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 22px; }
+  nav .mark { font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; letter-spacing: .5px; white-space: nowrap; }
+  nav .mark span { color: #ef4444; }
+  nav .coname { font-size: 12px; color: #94a3b8; font-weight: 400; white-space: nowrap; }
+  nav a.link { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+  nav a.link:hover { color: #fff; }
+  nav .cta { margin-left: auto; background: #b91c1c; color: #fff; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+  nav .cta:hover { background: #991b1b; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; color: #fff; }
+  h2 { font-size: 28px; line-height: 1.25; margin: 0 0 14px; color: #fff; }
+  h3 { font-size: 19px; margin: 0 0 8px; color: #fff; }
+  p { margin: 0 0 14px; color: #cbd5e1; }
+  .hero { padding: 0 0 56px; }
+  .hero img.banner { width: 100%; border-radius: 0 0 12px 12px; display: block; }
+  .hero .lede { font-size: 19px; color: #e2e8f0; }
+  .eyebrow { color: #fbbf24; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 20px; }
+  .card p { font-size: 15px; }
+  .card ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 15px; }
+  .card li { margin-bottom: 6px; }
+  .quote { border-left: 4px solid #fbbf24; background: #111827; padding: 16px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+  .quote p { margin: 0; color: #e2e8f0; }
+  .boundary { border-left: 4px solid #ef4444; background: #1c0a0a; padding: 16px 18px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+  .boundary strong { color: #fca5a5; }
+  .boundary p { margin: 0; }
+  .limit { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 20px; font-size: 14px; }
+  .limit p { margin: 0; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 5px; color: #e2e8f0; }
+  input, textarea { width: 100%; padding: 11px 12px; font-size: 16px; border: 1px solid #374151; border-radius: 6px; background: #0f172a; color: #f1f5f9; }
+  input:focus, textarea:focus { outline: 2px solid #fbbf24; border-color: #fbbf24; }
+  button { margin-top: 20px; width: 100%; padding: 14px; font-size: 17px; font-weight: 700; color: #fff; background: #b91c1c; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #991b1b; }
+  .note { font-size: 13px; color: #94a3b8; margin-top: 14px; }
+  .formcard { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 28px; }
+  footer { border-top: 1px solid #1f2937; padding: 36px 0 60px; font-size: 14px; color: #94a3b8; }
+  footer a { color: #e2e8f0; }
+  @media (max-width: 720px) {
+    h1 { font-size: 30px; }
+    .grid, .grid3 { grid-template-columns: 1fr; }
+    nav a.link, nav .coname { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <a class="mark" href="https://mysterysmaster16.github.io/">IL<span>²</span></a><span class="coname">Infinite Loop Living Intelligence</span>
+    <a class="link" href="#underwriters">For underwriters</a>
+    <a class="link" href="#evidence">The evidence</a>
+    <a class="link" href="#limits">What it doesn't do</a>
+    <a class="link" href="#brokers">For brokers</a>
+    <a class="cta" href="#packet">Get the Proof Packet</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="banner" src="hero.jpg" alt="A red shield emblem ringed by sealed ledger blocks chained together">
+    <div style="height:32px"></div>
+    <div class="eyebrow">Cyber &amp; AI insurance — underwriting evidence</div>
+    <h1>Underwrite the record, not the questionnaire.</h1>
+    <p class="lede">Once verifiable runtime control proof and tamper-evident audit trails exist, relying solely on unverified policy claims leaves buyers, insurers, and legal counsel exposed — which is why teams now require independent proof of enforcement and log integrity before signing, underwriting, or defending in court.</p>
+    <div class="quote">
+      <p><strong>IL² records what an AI system actually did, when it happened, and whether the record was altered or lost — in a tamper-evident chain a reviewer can verify offline, without the vendor in the room.</strong></p>
+    </div>
+    <p>IL² is an AI governance, control, and evidence platform. It enforces declared policies at the AI boundary and produces independently verifiable evidence of how those controls operated — evidence an underwriter, a broker, or a risk team can check for themselves.</p>
+    <p><a href="#packet" style="background:#b91c1c;color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Get the Proof Packet</a>
+    &nbsp;&nbsp;<a href="#underwriters" style="color:#e2e8f0">What underwriters get ↓</a></p>
+  </div>
+</header>
+
+<section id="underwriters" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">For underwriters — risk pricing &amp; exposure evaluation</div>
+    <h2>Verify what happened. Verify nothing is missing. Verify it yourself.</h2>
+    <p>An application form tells you what a company says its controls do. IL² tells you what the controls actually did — decision by decision, with the sequence intact and the gaps visible. Three questions matter at underwriting and at claim time, and each one is answerable from the evidence itself:</p>
+    <div class="grid3">
+      <div class="card"><h3>What actually happened?</h3><p>Every governed decision is recorded at the boundary as it happens — which policy applied, what was allowed or denied, and what the system did. The record is the behaviour, not a summary of it.</p></div>
+      <div class="card"><h3>When did it happen?</h3><p>Continuous sequence and checkpoint state, with time-anchored checkpoints. The order of events is part of the evidence, and reordering is detected on replay.</p></div>
+      <div class="card"><h3>Was anything altered or lost?</h3><p>A tamper-evident Merkle chain over the record: the verifier rejects bundles when alteration, deletion, reordering, or integrity mismatch is detected. IL² is designed to make missing, skipped, or discontinuous evidence detectable within the declared enforcement boundary and test window.</p></div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Continuity across restarts, outages, and vendor shifts</h3><p>Control proof is only useful if it survives the things that go wrong. The ledger resumes with its sequence and checkpoints intact, and signing identity is verified by preflight identity gating before the sidecar resumes appending — so a record that spans an outage is still one continuous record, not two unrelated ones. In staging, across repeated container replacements, the witness stream held at dropped=0 — a measured outcome in a test window, not a promise about any live deployment.</p></div>
+      <div class="card"><h3>Independent, offline verification</h3><p>Anyone can check a bundle with the free offline browser verifier — zero network requests, no account, no vendor involvement. A self-check shows the bundle wasn't altered. A signed IL² certificate is the next step: IL² examines the evidence package against the declared scope and signs the result. The independent review is the paid service; the check itself is free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <div class="eyebrow">The evidence</div>
+    <h2>A signed IL² certificate — for a defined scope and test window.</h2>
+    <p>When the stakes are real — a contract held up, an underwriter asking for independent verification, a post-incident review — a self-check is not enough. A signed IL² certificate is issued after a full scoped review: IL² defines the scope, verifies the product and configuration, runs or witnesses the tests under approved parameters, reviews the results and limitations, and issues a separately signed IL² certificate for the named product, version, policy, evidence package, and review period.</p>
+    <p><strong style="color:#fff">What you can inspect yourself, right now:</strong> the Proof Packet v1.1.9 (29 pages) walks through a real evidence bundle — clean replay, tampered replay, and the exact steps a reviewer follows. The evaluation core (v0.1.6) and the offline verifier are public, so the check itself is reproducible by anyone, including the other side's experts.</p>
+    <p>One audit record, usable in any context: the same evidence package serves underwriting review, customer diligence, and internal governance — the record doesn't change, the reviewer's requirements do.</p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="eyebrow">Honest limits</div>
+    <h2>What IL² does not do.</h2>
+    <div class="boundary">
+      <p><strong>IL² does not bind coverage, does not guarantee legal outcomes, does not establish legal compliance, and does not prove that a model's outputs are true or correct.</strong> It proves how declared controls operated within a defined scope and test window — nothing more. Underwriting decisions, coverage terms, and claims determinations stay entirely with the insurer. A signed IL² certificate is evidence for those decisions, not a substitute for them.</p>
+    </div>
+    <div class="quote">
+      <p><strong>What we do stand behind:</strong> every interaction that passes through the governed boundary is recorded in the tamper-evident ledger — and any gap in that record is detectable on replay. That is what auditability means: not that the AI is perfect, but that what it did is on the record, and nothing in the record can be altered without the alteration showing.</p>
+    </div>
+    <p class="note">We do not claim IL² makes any deployment compliant, guarantees any coverage decision, certifies any AI system, ensures any legal outcome, or proves any AI output is safe or correct.</p>
+  </div>
+</section>
+
+<section id="brokers">
+  <div class="wrap">
+    <div class="eyebrow">For brokers &amp; risk advisors — submission readiness</div>
+    <h2>Help your clients look prepared — in language an underwriter understands.</h2>
+    <p>You don't need a PhD to explain IL² to a client or an underwriter. In plain terms, it is a <strong style="color:#fff">Tamper-Evident Audit System</strong> — part of the Verifiable Autonomy Assurance Platform: a record of what the client's AI actually did that nobody can quietly rewrite, and that anyone can check.</p>
+    <div class="grid">
+      <div class="card"><h3>What it proves</h3><ul><li>The declared controls operated as stated, within a defined scope and test window</li><li>The record is complete — gaps and omissions are detectable, not hidden</li><li>The record is intact — alteration, deletion, or reordering is detected on replay</li><li>The evidence is independently verifiable offline, by the underwriter's own reviewers</li></ul></div>
+      <div class="card"><h3>What stays outside its scope</h3><ul><li>Whether the AI's outputs are true, safe, or correct</li><li>Whether the deployment is legally compliant in any jurisdiction</li><li>Any coverage, pricing, or claims decision — those stay with the insurer</li><li>Anything outside the declared scope and test window of the review</li></ul></div>
+    </div>
+    <p>A client who can hand an underwriter a verifiable record — instead of a questionnaire answer — is a client who looks prepared at submission time and defensible at claim time. That is the submission-readiness story: evidence first, assertions second.</p>
+  </div>
+</section>
+
+<section id="buyers">
+  <div class="wrap">
+    <div class="eyebrow">For enterprise &amp; regulated buyers — reduce the friction</div>
+    <h2>Deploy it without breaking the workflow. Prove it without a project.</h2>
+    <p>IL² sits inline at the application-to-model boundary as a policy-enforcing proxy: it checks each response against the declared rules before it reaches the user, adding minimal deterministic gate latency (milliseconds), while the heavy cryptographic work runs asynchronously off the hot path. Deployment does not require re-architecting the AI system — the gate is at the boundary, and the evidence is produced as the system runs.</p>
+    <div class="grid3">
+      <div class="card"><h3>Fail-closed gating</h3><p>If the sidecar cannot commit the required policy decision, governed output is not released. Preflight identity gating verifies the signing identity before appending resumes.</p></div>
+      <div class="card"><h3>Unbroken signing identity</h3><p>The same signing key continues across container and host replacements, so the chain of custody in the record is unbroken by infrastructure churn.</p></div>
+      <div class="card"><h3>Clean proof artifacts</h3><p>Evidence packages, offline replay, and a signed IL² certificate for a defined scope and test window — the same artifacts your underwriter, your auditor, and your counsel can each inspect.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packet">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2>Get the Proof Packet and see the evidence yourself.</h2>
+    <p>The packet is 29 pages plus the offline verifier and a sample bundle: run the two-minute check on your own machine, then talk to us about a scoped review for your system or a client's.</p>
+    <div class="formcard">
+      <form action="https://formsubmit.co/mysterysmaster16@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New IL² Proof Packet subscriber — Insurance page">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://mysterysmaster16.github.io/il2-proof-packet/download.html">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <label for="email">Work email *</label>
+        <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name">
+        <label for="company">Company / organization</label>
+        <input type="text" id="company" name="company" placeholder="Company" autocomplete="organization">
+        <label for="review">What are you underwriting or preparing for? (optional)</label>
+        <textarea id="review" name="review" rows="2" placeholder="e.g. cyber policy for an AI vendor, submission readiness for a client…"></textarea>
+        <button type="submit">Send me the Proof Packet</button>
+      </form>
+      <p class="note">Your email is used to send you the packet and to follow up about a scoped review. We don't sell it or share it. The verifier itself, once downloaded, runs fully offline and asks for nothing. Reply 'opt out' to any outreach email and we will stop contacting you.</p>
+    </div>
+    <p><strong style="color:#fff">David Daniels</strong><br>Founder &amp; AI Infrastructure &amp; Compliance Engineer<br>Infinite Loop Living Intelligence (IL²)<br>Phone: 727-768-6032 · Email: <a href="mailto:mysterysmaster16@gmail.com">mysterysmaster16@gmail.com</a><br>3315 58th Avenue South, Unit 603, St. Petersburg, FL 33712</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#e2e8f0">Infinite Loop Living Intelligence (IL²)</strong> — AI governance, control, and evidence platform that produces independently verifiable proof of how declared controls operated.</p>
+    <p>Main site: <a href="https://mysterysmaster16.github.io/">mysterysmaster16.github.io</a> · For buyers: <a href="https://mysterysmaster16.github.io/for-buyers.html">for-buyers</a> · For sellers: <a href="https://mysterysmaster16.github.io/stalled-deals.html">stalled-deals</a> · EU AI Act readiness: <a href="https://mysterysmaster16.github.io/il2-eu-readiness/">il2-eu-readiness</a> · Proof Packet: <a href="https://mysterysmaster16.github.io/il2-proof-packet/">il2-proof-packet</a> · Evaluation core on GitHub: <a href="https://github.com/mysterysmaster16/il2-verifiable-ai-evidence-core">il2-verifiable-ai-evidence-core</a></p>
+    <p>© 2026 David Daniels, Infinite Loop Living Intelligence (IL²). All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
