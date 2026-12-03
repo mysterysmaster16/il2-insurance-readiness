@@ -87,6 +87,7 @@
     <a class="mark" href="https://mysterysmaster16.github.io/">IL<span>²</span></a><span class="coname">Infinite Loop Living Intelligence</span>
     <a class="link" href="#underwriters">For underwriters</a>
     <a class="link" href="#evidence">The evidence</a>
+    <a class="link" href="#architecture">Architecture</a>
     <a class="link" href="#differs">How it differs</a>
     <a class="link" href="#limits">What it doesn't do</a>
     <a class="link" href="#brokers">For brokers</a>
@@ -98,23 +99,48 @@
   <div class="wrap">
     <img class="banner" src="hero.jpg" alt="A red shield emblem ringed by sealed ledger blocks chained together">
     <div style="height:32px"></div>
-    <div class="eyebrow">Cyber &amp; AI insurance — underwriting evidence</div>
-    <h1>Audit Both Sides Before Losses Escalate.</h1>
-    <p class="lede">Once verifiable runtime control proof and tamper-evident audit trails exist, relying solely on unverified policy claims leaves buyers, insurers, and legal counsel exposed — which is why teams now require independent proof of enforcement and log integrity before signing, underwriting, or defending in court.</p>
-    <div class="quote">
-      <p><strong>IL² records what an AI system actually did, when it happened, and whether the record was altered or lost — in a tamper-evident chain a reviewer can verify offline, without the vendor in the room.</strong></p>
-    </div>
-    <p>IL² is an AI governance, control, and evidence platform. It enforces declared policies at the AI boundary and produces independently verifiable evidence of how those controls operated — evidence an underwriter, a broker, or a risk team can check for themselves.</p>
-    <p><a href="#packet" style="background:#b91c1c;color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Get the Proof Packet</a>
-    &nbsp;&nbsp;<a href="#underwriters" style="color:#e2e8f0">What underwriters get ↓</a></p>
+    <div class="eyebrow">Tamper-Evident Audit System — Underwriter &amp; Risk Review</div>
+    <h1>Know What Happened — and Prove Nothing Was Lost or Altered Across Restarts.</h1>
+    <p class="lede">When an AI or automated system misfires, underwriting and claims reviews break down on missing timelines, silent restarts, or logs that can't be verified independently. IL² keeps signing modules and token state staged across container or host replacements, runs preflight identity checks before launch, gates unsafe starts fail-closed, and resumes sequence state with zero dropped events in staging (dropped = 0).</p>
+    <p><a href="mailto:mysterysmaster16@gmail.com?subject=Scoped%20Pilot%20Walkthrough%20%E2%80%94%20IL%C2%B2" style="background:#b91c1c;color:#fff;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Request a Scoped Pilot Walkthrough</a>
+    &nbsp;&nbsp;<a href="https://mysterysmaster16.github.io/il2-proof-packet/" style="color:#e2e8f0">Review Sample Audit &amp; Continuity Output ↓</a></p>
+    <p class="note" style="margin-top:18px">Built to produce verifiable sequence, signing-key, and chain-integrity evidence across restarts — without claiming policy binding, rate guarantees, or legal outcomes.</p>
   </div>
 </header>
+
+<section style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="quote">
+      <p><strong>“Once verifiable runtime control proof and tamper-evident audit trails exist, relying solely on unverified policy claims leaves buyers, insurers, and legal counsel exposed — which is why teams now require independent proof of enforcement and log integrity before signing, underwriting, or defending in court.”</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="architecture" style="padding-top:24px">
+  <div class="wrap">
+    <div class="eyebrow">Evidence &amp; architecture</div>
+    <h2>Built for Verifiable Sequence and Signing Continuity — Not Guesswork.</h2>
+    <p>Underwriters and risk teams need to know whether an AI or automated workload kept its identity across restarts, avoided dropped records, and produced audit proof that can be checked independently. IL² pairs runtime controls with verifiable chain state, so timelines stay clear when incidents or container replacements happen.</p>
+    <div class="grid">
+      <div class="card"><h3>Persistent module &amp; token staging</h3><p>The cryptographic signing library and token state live on persistent storage outside volatile container paths, so platform replacements don't need manual package reinstalls.</p></div>
+      <div class="card"><h3>Fail-closed preflight identity checks</h3><p>Before opening signing or traffic paths, the sidecar verifies module availability and integrity and the expected slot and token identity — holding or blocking startup rather than failing open or silently swapping keys.</p></div>
+      <div class="card"><h3>Zero-drop sequence &amp; checkpoint recovery</h3><p>Persisted checkpoint and monotonic sequence state reload after recovery, so appends continue with zero dropped events — and any sequence gap is flagged or halts the append. In staging, the witness stream held at dropped=0 across repeated container replacements: a measured outcome in a test window, not a promise about any live deployment.</p></div>
+      <div class="card"><h3>Inline cryptographic proof &amp; independent verification</h3><p>Every entry is bound to its sequence number and the prior chain hash, so a reviewer can verify the record standalone or offline — while the underlying operational records stay in their own storage.</p></div>
+    </div>
+    <h3 style="margin-top:32px">What our current staging proof shows — and where limits stand</h3>
+    <div class="grid">
+      <div class="card"><h3>Verified cutover snapshot</h3><p>In the live Option 2 cutover (sidecar pid 7112, leaf 112, checkpoint 43, dropped = 0), the sidecar resumed with the same signing public key — its SHA-256 fingerprint unchanged — across the restart, mapping the workspace library with zero /usr/lib/softhsm mappings in the running process, and passed its post-cutover liveness checks.</p></div>
+      <div class="card"><h3>Candid known boundaries</h3><p>Pre-existing mixed-backend export limits on older Rekor-phase witness and checkpoint receipts remain documented rather than masked. Open engineering items — an explicit startup public-key continuity check inside the sidecar, and clean error exits instead of signal termination on malformed libraries — are tracked openly ahead of the next real platform replacement, which is the live acceptance test for this cutover.</p></div>
+    </div>
+    <p style="margin-top:18px"><strong style="color:#fff">Scope &amp; version discipline:</strong> audit evidence supports incident and governance review without promising policy binding, rate changes, or courtroom outcomes. Packet citations on this page are for Proof Packet v1.1.9, the current release. Internal test PINs and sensitive environment details stay off public pages.</p>
+  </div>
+</section>
 
 <section id="underwriters" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">For underwriters — risk pricing &amp; exposure evaluation</div>
     <h2>Verify what happened. Verify nothing is missing. Verify it yourself.</h2>
-    <p>An application form tells you what a company says its controls do. IL² tells you what the controls actually did — decision by decision, with the sequence intact and the gaps visible. Three questions matter at underwriting and at claim time, and each one is answerable from the evidence itself:</p>
+    <p>Underwriters price risk on what a client can prove — and when an AI or automated system acts unexpectedly, missing logs or unverified restarts make incident timelines hard to reconstruct. An application form tells you what a company says its controls do. IL² tells you what the controls actually did — decision by decision, with the sequence intact and the gaps visible. Three questions matter at underwriting and at claim time, and each one is answerable from the evidence itself:</p>
     <div class="grid3">
       <div class="card"><h3>What actually happened?</h3><p>Every governed decision is recorded at the boundary as it happens — which policy applied, what was allowed or denied, and what the system did. The record is the behaviour, not a summary of it.</p></div>
       <div class="card"><h3>When did it happen?</h3><p>Continuous sequence and checkpoint state, with time-anchored checkpoints. The order of events is part of the evidence, and reordering is detected on replay.</p></div>
@@ -198,7 +224,12 @@
       <div class="card"><h3>What it proves</h3><ul><li>The declared controls operated as stated, within a defined scope and test window</li><li>The record is complete — gaps and omissions are detectable, not hidden</li><li>The record is intact — alteration, deletion, or reordering is detected on replay</li><li>The evidence is independently verifiable offline, by the underwriter's own reviewers</li></ul></div>
       <div class="card"><h3>What stays outside its scope</h3><ul><li>Whether the AI's outputs are true, safe, or correct</li><li>Whether the deployment is legally compliant in any jurisdiction</li><li>Any coverage, pricing, or claims decision — those stay with the insurer</li><li>Anything outside the declared scope and test window of the review</li></ul></div>
     </div>
-    <p>A client who can hand an underwriter a verifiable record — instead of a questionnaire answer — is a client who looks prepared at submission time and defensible at claim time. That is the submission-readiness story: evidence first, assertions second.</p>
+    <div class="grid3" style="margin-top:18px">
+      <div class="card"><h3>Clearer submission answers</h3><p>Concrete facts on how logging runs, how restarts handle sequence state, and how records stay verifiable — answers that hold up when questions get specific.</p></div>
+      <div class="card"><h3>Practical post-incident records</h3><p>Organized, verifiable evidence a risk team can pull after an event, instead of piecing together scattered logs.</p></div>
+      <div class="card"><h3>Honest scope boundaries</h3><p>What the system proves, stated plainly — without overstating coverage terms, pricing outcomes, or legal results.</p></div>
+    </div>
+    <p style="margin-top:18px">A client who can hand an underwriter a verifiable record — instead of a questionnaire answer — is a client who looks prepared at submission time and defensible at claim time. That is the submission-readiness story: evidence first, assertions second.</p>
   </div>
 </section>
 
