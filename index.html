@@ -129,14 +129,14 @@
     <div class="grid">
       <div class="card"><h3>Boundary sidecar proxy</h3><p>Sits between the enterprise application and the model endpoint to inspect prompts, stream responses, and enforce rules before output is released.</p></div>
       <div class="card"><h3>Deterministic scope gate</h3><p>Default-deny gating across registered clients, pinned models, and allowed or forbidden uses. Widening scope requires a new signed pack — scope breaches are never exemptable and never consume grace.</p></div>
-      <div class="card"><h3>Streaming drift governor</h3><p>Measures telemetry drift from approved anchors and steers or trips on sustained breach, so a drifting system is caught while it runs, not at the next audit.</p></div>
+      <div class="card"><h3>Streaming drift governor</h3><p>Measures telemetry drift against approved anchors. A warning produces a FLAG; during the grace period the governor steers output back toward the anchor. A sustained or repeated breach produces a TRIP, with output withheld and the affected session quarantined under the active policy. A hard policy violation or governance failure produces a DENY. Model-internal behavior is not inferred where the deployment does not expose the required signals — the evidence identifies the measurement space used.</p></div>
       <div class="card"><h3>Tamper-evident ledger &amp; audit chain</h3><p>Commits decisions — including denials, signed human override leaves (with reason, scope, and expiry), and fleet quarantine records — to an append-only, Merkle-chained ledger with HSM/KMS signing keys and RFC 3161 timestamps.</p></div>
-      <div class="card"><h3>Fleet layer &amp; quarantine</h3><p>Nodes exchange signed checkpoints (3-of-5 gossip quorum on envelopes) and compare Merkle roots, observed models, and policy fingerprints. A verified divergence records a persisted quarantine leaf, signs a trip manifest served at GET /audit/quarantine, and locally denylists the source while continuing to govern.</p></div>
+      <div class="card"><h3>Fleet layer &amp; quarantine</h3><p>Nodes exchange signed checkpoints — three of five fleet nodes must agree before a checkpoint envelope is accepted (3-of-5 gossip quorum) — and compare Merkle roots, observed models, and policy fingerprints. A verified divergence records a persisted quarantine leaf, signs a trip manifest served at GET /audit/quarantine, and locally denylists the source while continuing to govern.</p></div>
       <div class="card"><h3>Download the explainer</h3><p>The full underwriting explainer as a concise PDF — the same content as this section, in a form you can hand to a risk reviewer or colleague. <a href="IL2_Explainer_Underwriting_v1.1.9.pdf">Download the underwriting explainer (PDF)</a></p></div>
     </div>
     <h3 style="margin-top:32px">Live capture vs. post-hoc verification</h3>
     <div class="grid3">
-      <div class="card"><h3>Continuous live capture</h3><p>Running continuously, IL² captures decisions, overrides, and chain state across normal runs and restarts — avoiding blind spots between scheduled checks.</p></div>
+      <div class="card"><h3>Continuous live capture</h3><p>During operation, IL² records the decisions and evidence state produced within the governed boundary, across normal runs and restarts. That can help reduce blind spots between scheduled reviews and give a clearer incident timeline across tested restarts and recovery events — within the declared boundary, not as a claim of complete capture.</p></div>
       <div class="card"><h3>Offline post-hoc verification</h3><p>Standalone offline replay checks exported or snapshotted bundles for sequence continuity, gaps, tampering, and policy-pack alignment — without live network dependencies or vendor intervention.</p></div>
       <div class="card"><h3>What post-hoc checks cannot recreate</h3><p>Offline post-hoc verification evaluates recorded evidence; it cannot invent runtime events or state that were never captured while the system ran. If it wasn't captured live, it isn't in the record.</p></div>
     </div>
@@ -184,6 +184,9 @@
     <div class="quote" style="margin-top:18px">
       <p>For cyber and AI risk review, IL² turns system-continuity claims into testable evidence: what identity was active, what sequence was recorded, what happened during recovery, which gaps were detected, and whether the resulting package can be independently replayed.</p>
     </div>
+    <div class="quote" style="margin-top:18px">
+      <p>IL² does not guarantee that an incident will be prevented or that a claim will succeed. It gives underwriters and claims teams a clearer technical record of what the governed system recorded, which controls were exercised, how the system handled failure and recovery, and whether the evidence was altered afterward.</p>
+    </div>
   </div>
 </section>
 
@@ -192,7 +195,7 @@
     <div class="eyebrow">The evidence</div>
     <h2>A signed IL² certificate — for a defined scope and test window.</h2>
     <p>When the stakes are real — a contract held up, an underwriter asking for independent verification, a post-incident review — a self-check is not enough. A signed IL² certificate is issued after a full scoped review: IL² defines the scope, verifies the product and configuration, runs or witnesses the tests under approved parameters, reviews the results and limitations, and issues a separately signed IL² certificate for the named product, version, policy, evidence package, and review period.</p>
-    <p><strong style="color:#fff">What a signed IL² certificate proves:</strong> it attests to ledger integrity and recorded-parameter compliance against the policy pack in force at decision time — not the truth of underlying recorded values or model internals beyond proxy telemetry.</p>
+    <p><strong style="color:#fff">What a signed IL² certificate proves:</strong> a signed IL² certificate, when issued, covers the specified evidence package, product or deployment identity, policy scope, test conditions, and review period. It is not a regulatory certificate, legal opinion, or guarantee of claim outcome. It does not certify the underlying model, prove the truth of recorded values, or prove model-internal behavior that was not observable.</p>
     <p><strong style="color:#fff">What you can inspect yourself, right now:</strong> the Proof Packet v1.1.9 (29 pages) walks through a real evidence bundle — clean replay, tampered replay, and the exact steps a reviewer follows. The evaluation core (v0.1.6) and the offline verifier are public, so the check itself is reproducible by anyone, including the other side's experts.</p>
     <p>One audit record, usable in any context: the same evidence package serves underwriting review, customer diligence, and internal governance — the record doesn't change, the reviewer's requirements do.</p>
   </div>
