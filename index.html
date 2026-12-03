@@ -133,7 +133,22 @@
       <div class="card"><h3>Streaming drift governor</h3><p>Measures telemetry drift against approved anchors. A warning produces a FLAG; during the grace period the governor steers output back toward the anchor. A sustained or repeated breach produces a TRIP, with output withheld and the affected session quarantined under the active policy. A hard policy violation or governance failure produces a DENY. Model-internal behavior is not inferred where the deployment does not expose the required signals — the evidence identifies the measurement space used.</p></div>
       <div class="card"><h3>Tamper-evident ledger &amp; audit chain</h3><p>Commits decisions — including denials, signed human override leaves (with reason, scope, and expiry), and fleet quarantine records — to an append-only, Merkle-chained ledger with HSM/KMS signing keys and RFC 3161 timestamps.</p></div>
       <div class="card"><h3>Fleet layer &amp; quarantine</h3><p>Nodes exchange signed checkpoints — three of five fleet nodes must agree before a checkpoint envelope is accepted (3-of-5 gossip quorum) — and compare Merkle roots, observed models, and policy fingerprints. A verified divergence records a persisted quarantine leaf, signs a trip manifest served at GET /audit/quarantine, and locally denylists the source while continuing to govern.</p></div>
-      <div class="card"><h3>Download the explainer</h3><p>The full underwriting explainer as a concise PDF — the same content as this section, in a form you can hand to a risk reviewer or colleague. <a href="IL2_Explainer_Underwriting_v1.1.9.pdf">Download the underwriting explainer (PDF)</a></p></div>
+      <div class="card"><h3>Get the explainer</h3><p>The full underwriting explainer as a concise PDF — the same content as this section, in a form you can hand to a risk reviewer or colleague. Enter your work email to download it.</p>
+      <form action="https://formsubmit.co/mysterysmaster16@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New IL² Explainer download — Insurance page">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://mysterysmaster16.github.io/il2-insurance-readiness/IL2_Explainer_Underwriting_v1.1.9.pdf">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <label for="explainer-email">Work email *</label>
+        <input type="email" id="explainer-email" name="email" required placeholder="you@company.com" autocomplete="email">
+        <label for="explainer-name">Name</label>
+        <input type="text" id="explainer-name" name="name" placeholder="Your name" autocomplete="name">
+        <label for="explainer-company">Company / organization</label>
+        <input type="text" id="explainer-company" name="company" placeholder="Company" autocomplete="organization">
+        <button type="submit">Send me the explainer (PDF)</button>
+      </form>
+      <p class="note">Your email is used to send you the explainer and to follow up about a scoped review. We don't sell it or share it.</p></div>
     </div>
     <h3 style="margin-top:32px">Live capture vs. post-hoc verification</h3>
     <div class="grid3">
