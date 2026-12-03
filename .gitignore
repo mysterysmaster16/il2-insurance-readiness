@@ -1,0 +1,40 @@
+# Internal Notes, Drafts & Build Scratch
+notes/
+internal/
+drafts/
+scratch/
+tmp/
+.draft.
+*.draft.md
+*.draft.html
+.internal.
+.scratch.
+.notes.
+-notes.
+-internal.
+-draft.
+_notes.
+_internal.
+_draft.
+
+# Pricing, Outreach & Held Release Artifacts
+pricing
+quote
+held
+v1.1.10*
+
+# Editor, OS & Backup Artifacts
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
