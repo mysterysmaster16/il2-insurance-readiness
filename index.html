@@ -99,7 +99,7 @@
     <img class="banner" src="hero.jpg" alt="A red shield emblem ringed by sealed ledger blocks chained together">
     <div style="height:32px"></div>
     <div class="eyebrow">Cyber &amp; AI insurance — underwriting evidence</div>
-    <h1>Underwrite the record, not the questionnaire.</h1>
+    <h1>Audit Both Sides Before Losses Escalate.</h1>
     <p class="lede">Once verifiable runtime control proof and tamper-evident audit trails exist, relying solely on unverified policy claims leaves buyers, insurers, and legal counsel exposed — which is why teams now require independent proof of enforcement and log integrity before signing, underwriting, or defending in court.</p>
     <div class="quote">
       <p><strong>IL² records what an AI system actually did, when it happened, and whether the record was altered or lost — in a tamper-evident chain a reviewer can verify offline, without the vendor in the room.</strong></p>
@@ -147,6 +147,31 @@
       <div class="card"><h3>Evidence builders organize manually</h3><p>Browser-based evidence builders help teams collect and organize compliance evidence by hand. IL² automates the part that can't be done by hand: continuous sequence and signing continuity — every decision chained, every checkpoint signed, every gap detectable on replay.</p></div>
     </div>
     <p>Same incident, different question answered: the monitor tells you what the endpoint did; the evidence builder tells you what the team filed; IL² tells you whether the record you are reading is the record that was written.</p>
+  </div>
+</section>
+
+<section id="fallshort">
+  <div class="wrap">
+    <div class="eyebrow">Why standard tools fall short</div>
+    <h2>The tools you already have answer a different question.</h2>
+    <p>Most of what a team already owns was built for a different job. That is why the record still fails when it matters most — after an incident, when someone asks what actually happened:</p>
+    <div class="grid3">
+      <div class="card"><h3>Compliance trackers</h3><p>They focus on policies, checklists, and paperwork — what the organisation says it does. A completed checklist is not evidence that a control operated, and it produces no live runtime proof of what the system actually did.</p></div>
+      <div class="card"><h3>Application logs</h3><p>They sit inside a single store, where a restart, an edit, or a gap leaves the record incomplete — and nothing in the log itself says so. A log that can be quietly rewritten is a story, not evidence.</p></div>
+      <div class="card"><h3>Basic storage locks</h3><p>They keep files from being overwritten, but they don't verify that the signing keys or the sequence numbers stayed unbroken across host churn. A locked file with a swapped key or a restarted sequence is still a broken chain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="different" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">What makes this different</div>
+    <h2>Continuity you can check, not continuity you have to take on trust.</h2>
+    <div class="grid3">
+      <div class="card"><h3>Unbroken key &amp; slot continuity</h3><p>The signing library and token live in persistent storage outside the ephemeral container filesystem, so container replacements need no manual reinstalls — and preflight checks verify the library and the slot identity before the sidecar resumes appending. This is the current design with staging evidence behind it; the live acceptance test is the next real platform replacement.</p></div>
+      <div class="card"><h3>Fail-closed preflight checks</h3><p>The sidecar refuses to start on a missing module or a slot mismatch instead of failing open — so a broken or swapped identity can never silently append to the record.</p></div>
+      <div class="card"><h3>Zero-drop sequence proof</h3><p>Monotonic sequence state plus independent verification after incidents: in staging, the witness stream held at dropped=0 across repeated container replacements. A measured staging outcome in a test window, not a promise about any live deployment.</p></div>
+    </div>
   </div>
 </section>
 
