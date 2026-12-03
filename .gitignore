@@ -1,4 +1,7 @@
 # Internal Notes, Drafts & Build Scratch
+# (pending_material* added 2026-12-03: the incident file's own pattern was
+# not covered by the endorsed list — git check-ignore confirmed the gap)
+pending_material*
 notes/
 internal/
 drafts/
